@@ -1,15 +1,41 @@
 # HANDOVER.md - living context (rewrite the "Current state" block at the end of EVERY session)
 
+## FINAL REPORT (Overnight Build Complete)
+- **What is done:** All 14 milestones (M0 through M13) are implemented, analyzed, tested, and committed with tags `m0-done`..`m13-done` and `v1.0.0-rc1`.
+  - `flutter analyze`: 0 issues.
+  - `flutter test`: 65/65 tests passing (unit + widget + a11y/WCAG AA contrast + 2.0x text-scale).
+  - `flutter build apk --release --split-per-abi`: succeeded.
+- **What is blocked:** Nothing blocked.
+- **What is NOT VERIFIED (requires manual device / macOS testing):**
+  1. **iOS build & runtime:** Configured in `ios/Runner/Info.plist`, icons, and splash, but **NOT VERIFIED** (built on Windows without macOS/Xcode).
+  2. **Real-device camera/cropper/OCR:** `MlKitOcrEngine` (English/Hindi) and `TesseractOcrEngine` (Gujarati) on real photos on device `I2011` were not executed in an interactive GUI session.
+  3. **Real-device offline TTS & voice packs:** `FlutterTtsEngine` (`en-IN`, `hi-IN`, `gu-IN`), speed mapping, and `VoiceMissingDialog` on `I2011` need manual verification in Airplane Mode.
+  4. **Real-device ML Kit translation pack download & airplane-mode translation:** `MlKitTranslationService` model download and offline translation need manual verification on `I2011`.
+- **Release APK paths and sizes:**
+  - `build\app\outputs\flutter-apk\app-arm64-v8a-release.apk` — **63.0 MB** (for modern phones including `I2011`)
+  - `build\app\outputs\flutter-apk\app-armeabi-v7a-release.apk` — **50.2 MB**
+  - `build\app\outputs\flutter-apk\app-x86_64-release.apk` — **66.4 MB**
+- **How to run it (PowerShell):**
+  ```powershell
+  flutter run
+  ```
+- **5 things to test first on your phone:**
+  1. **Theme & 3D UI:** Open **Settings**, switch Light/Dark mode and all 5 accent colors, and verify the live preview and 3D `ChunkyButton`s on Home.
+  2. **Scan + Quality Check + OCR:** Tap **Scan Page** (or **Upload Image**), crop a book page, test English, Hindi, and Gujarati (and Auto), and verify ordered lines open in **Reader**.
+  3. **Offline TTS:** Tap **Play** in Reader, test speed (0.5x–1.5x), pitch, dictation gap (0–5 s), and Focus Mode; if a voice is missing, verify the friendly **Open voice settings** dialog.
+  4. **Offline Translation + Airplane Mode:** Open **Settings > Download language packs** on Wi-Fi, download English + Hindi + Gujarati, turn on **Airplane Mode**, and translate + speak a page.
+  5. **Library, Edit & Share:** Save a page, edit its text, rename/favorite it, share via system share sheet, and test Delete + Undo.
+
 ## Project
 ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner uses Windows. Agent: Antigravity (overnight). Planned project root: `D:\ListenLeaf` (any path is fine; keep it free of spaces).
 
 ## Current state  (update me)
-- Date/time of last update: 2026-12-16 04:39 IST
-- Last completed milestone: M12
-- Currently working on: M13
-- Build status: `flutter analyze` clean, `flutter test` green (65/65), `flutter build apk --debug` green
+- Date/time of last update: 2026-12-16 04:48 IST
+- Last completed milestone: M13 (v1.0.0-rc1)
+- Currently working on: Complete
+- Build status: `flutter analyze` clean, `flutter test` green (65/65), `flutter build apk --release --split-per-abi` green
 - Tests: 65/65 passing (22 text core, 4 image prep, 10 OCR/coordinator, 5 library repo, 3 reader UI, 5 TTS controller, 5 translation/packs, 3 edit/share/clear, 3 settings repo, 3 widget, 2 a11y/contrast)
-- Branch / last commit: main (M12)
+- Branch / last commit: main (v1.0.0-rc1)
 
 ## Environment facts (fill in as discovered)
 - Flutter version: 3.44.8 (stable)   Dart: 3.12.2   Android SDK/NDK: Android SDK 37.0.0   Java: bundled with Android toolchain

@@ -30,8 +30,8 @@ Never pin from memory. Run `flutter pub outdated` at the end and record anything
 |---|---|---|
 | flutter_test (sdk) | unit/widget tests | sdk |
 | flutter_lints | lint rules | ^6.0.0 |
-| flutter_launcher_icons | app icons from brandkit | (M13) |
-| flutter_native_splash | splash from brandkit | (M13) |
+| flutter_launcher_icons | app icons from brandkit | ^0.14.4 |
+| flutter_native_splash | splash from brandkit | ^2.4.8 |
 | sqflite_common_ffi | run DB tests on desktop VM | ^2.4.8 |
 
 ## BANNED (never add)

@@ -18,6 +18,7 @@ Purpose: when a bug appears you know which model wrote it, and which model's hab
 | M10 | TranslationService, PacksScreen, PacksPromptDialog, Reader chips, 5 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified google_mlkit_translation 1.0.3 API; enforced isModelDownloaded before translateText |
 | M11 | EditTextScreen, rename, share_plus 13.3.1, Clear all data, 3 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified SharePlus.instance.share(ShareParams) API in pub cache |
 | M12 | Polish, a11y, 48dp targets, WCAG AA & 2.0x text-scale tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Fixed 2.0x text-scale vertical overflow in EmptyView/ErrorView |
+| M13 | Icons, splash, iOS Info.plist, R8 proguard, README, release APKs | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Added proguard-rules.pro for unused ML Kit CJK classes; split APKs 50.2-66.4 MB |
 
 ## Habit watch-list (add observations)
 - Plugins with fast-moving APIs (flutter_tts, google_mlkit_*, image_cropper): models often recall old method names. Always check the installed version's source.

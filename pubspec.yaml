@@ -63,6 +63,28 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   sqflite_common_ffi: ^2.4.8
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/brand/icons/ios_app_icon_1024.png"
+  adaptive_icon_background: "assets/brand/icons/android_adaptive_background_1024.png"
+  adaptive_icon_foreground: "assets/brand/icons/android_adaptive_foreground_1024.png"
+  adaptive_icon_monochrome: "assets/brand/icons/android_monochrome_1024.png"
+  remove_alpha_ios: true
+
+flutter_native_splash:
+  color: "#F7F8FA"
+  image: "assets/brand/splash/splash_logo_light_1152.png"
+  color_dark: "#0F1220"
+  image_dark: "assets/brand/splash/splash_logo_dark_1152.png"
+  android_12:
+    color: "#F7F8FA"
+    image: "assets/brand/icons/android_adaptive_foreground_1024.png"
+    color_dark: "#0F1220"
+    image_dark: "assets/brand/icons/android_adaptive_foreground_1024.png"
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
