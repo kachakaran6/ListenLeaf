@@ -8,6 +8,7 @@ import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/chunky_button.dart';
 import '../../../core/widgets/state_views.dart';
+import '../../library/presentation/library_provider.dart';
 import '../../settings/domain/app_settings.dart';
 import '../domain/image_prep_result.dart';
 import 'scan_flow_provider.dart';
@@ -219,7 +220,7 @@ class _ReviewContent extends StatelessWidget {
   }
 }
 
-class _OcrPreviewList extends StatelessWidget {
+class _OcrPreviewList extends ConsumerWidget {
   const _OcrPreviewList({
     required this.state,
     required this.t,
@@ -231,32 +232,65 @@ class _OcrPreviewList extends StatelessWidget {
   final ThemeData theme;
 
   @override
-  Widget build(BuildContext context) {
-    final lines = state.ocrResult?.lines ?? const [];
-    return ListView.separated(
-      padding: const EdgeInsets.all(LL.s3),
-      itemCount: lines.length + 1,
-      separatorBuilder: (_, _) => const SizedBox(height: LL.s1),
-      itemBuilder: (context, index) {
-        if (index == 0) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: LL.s1),
-            child: Text(
-              '${AppStrings.scanExtractedTitle} (${lines.length})',
-              style: theme.textTheme.titleMedium?.copyWith(color: t.accentText),
-            ),
-          );
-        }
-        final line = lines[index - 1];
-        return Container(
-          padding: const EdgeInsets.all(LL.s2),
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(LL.rCardSm),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final ocr = state.ocrResult;
+    final lines = ocr?.lines ?? const [];
+    return Column(
+      children: [
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.all(LL.s3),
+            itemCount: lines.length + 1,
+            separatorBuilder: (_, _) => const SizedBox(height: LL.s1),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: LL.s1),
+                  child: Text(
+                    '${AppStrings.scanExtractedTitle} (${lines.length})',
+                    style: theme.textTheme.titleMedium?.copyWith(color: t.accentText),
+                  ),
+                );
+              }
+              final line = lines[index - 1];
+              return Container(
+                padding: const EdgeInsets.all(LL.s2),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(LL.rCardSm),
+                ),
+                child: Text(line.text, style: theme.textTheme.bodyMedium),
+              );
+            },
           ),
-          child: Text(line.text, style: theme.textTheme.bodyMedium),
-        );
-      },
+        ),
+        if (ocr != null)
+          Padding(
+            padding: const EdgeInsets.all(LL.s3),
+            child: ChunkyButton(
+              label: AppStrings.saveToLibrary,
+              icon: Symbols.bookmark_add,
+              onPressed: () async {
+                final firstLine = lines.isNotEmpty ? lines.first.text : AppStrings.appName;
+                final title = firstLine.length > 40
+                    ? '${firstLine.substring(0, 40)}...'
+                    : firstLine;
+                await ref.read(libraryProvider.notifier).savePage(
+                      title: title,
+                      language: ocr.language,
+                      sourceImagePath: state.enhancedPath ?? '',
+                      text: ocr.rawText,
+                    );
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text(AppStrings.savedToLibrary)),
+                  );
+                  context.go('/library');
+                }
+              },
+            ),
+          ),
+      ],
     );
   }
 }

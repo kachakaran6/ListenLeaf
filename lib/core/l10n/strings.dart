@@ -25,11 +25,25 @@ class AppStrings {
   static const errorDefault = 'Something went wrong';
   static const retry = 'Try again';
 
-  // Library placeholder
+  // Library
   static const libraryTitle = 'Library';
   static const libraryEmptyTitle = 'No saved pages yet';
   static const libraryEmptySubtitle =
       'Scan or upload a book page from Home to save it here.';
+  static const libraryNoMatchesTitle = 'No matching pages';
+  static const librarySearchHint = 'Search saved pages...';
+  static const libraryFavoritesFilter = 'Favorites';
+  static const libraryGridTooltip = 'Grid view';
+  static const libraryListTooltip = 'List view';
+  static const libraryRenameTitle = 'Rename page';
+  static const libraryRenameHint = 'Page title';
+  static const save = 'Save';
+  static const rename = 'Rename';
+  static const delete = 'Delete';
+  static const undo = 'Undo';
+  static const libraryDeleted = 'Page deleted';
+  static const saveToLibrary = 'Save to Library';
+  static const savedToLibrary = 'Saved to Library';
 
   // Settings
   static const settingsTitle = 'Settings';

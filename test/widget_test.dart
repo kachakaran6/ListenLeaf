@@ -5,8 +5,53 @@ import 'package:listenleaf/app.dart';
 import 'package:listenleaf/core/l10n/strings.dart';
 import 'package:listenleaf/core/theme/design_tokens.dart';
 import 'package:listenleaf/core/theme/theme.dart';
+import 'package:listenleaf/core/utils/result.dart';
+import 'package:listenleaf/core/utils/script_detector.dart';
 import 'package:listenleaf/core/widgets/state_views.dart';
+import 'package:listenleaf/features/library/domain/page_repository.dart';
+import 'package:listenleaf/features/library/domain/saved_page.dart';
+import 'package:listenleaf/features/library/presentation/library_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+class _FakePageRepository implements PageRepository {
+  @override
+  Future<Result<void>> clearAll() async => const Ok(null);
+
+  @override
+  Future<Result<void>> deletePage(int id) async => const Ok(null);
+
+  @override
+  Future<Result<SavedPage?>> getPage(int id) async => const Ok(null);
+
+  @override
+  Future<Result<SavedPage>> insertPage({
+    required String title,
+    required PageLanguage language,
+    required String sourceImagePath,
+    required String text,
+  }) async =>
+      const Err(StorageFailure('unused'));
+
+  @override
+  Future<Result<List<SavedPage>>> listPages({
+    String? query,
+    bool favoritesOnly = false,
+  }) async =>
+      const Ok([]);
+
+  @override
+  Future<Result<void>> renamePage(int id, String title) async => const Ok(null);
+
+  @override
+  Future<Result<void>> restorePage(SavedPage page) async => const Ok(null);
+
+  @override
+  Future<Result<void>> toggleFavorite(int id, bool isFavorite) async =>
+      const Ok(null);
+
+  @override
+  Future<Result<void>> updateText(int id, String text) async => const Ok(null);
+}
 
 void main() {
   setUp(() {
@@ -14,7 +59,12 @@ void main() {
   });
 
   testWidgets('Home shell renders and switches tabs', (WidgetTester tester) async {
-    await tester.pumpWidget(const ProviderScope(child: ListenLeafApp()));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [pageRepositoryProvider.overrideWithValue(_FakePageRepository())],
+        child: const ListenLeafApp(),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text(AppStrings.appName), findsOneWidget);
