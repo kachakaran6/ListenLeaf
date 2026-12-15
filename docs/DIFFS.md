@@ -6,3 +6,4 @@ One row per commit/task. Hash from `git rev-parse --short HEAD`. "Checks" = CHEC
 |---|---|---|---|---|---|
 | (kit) | Kit created | - | docs/, brandkit/, scripts/ | n/a | Starting point supplied by owner |
 | 2026-12-16 | M0 Scaffold | f45cdb3 | pubspec.yaml, assets/, android/, ios/, lib/main.dart, test/widget_test.dart | A: pass | compileSdk=37 (D18), kotlin.incremental=false |
+| 2026-12-16 | M1 Theme + shell | 99b397d | lib/core/{theme,widgets,l10n,router}, lib/app.dart, lib/main.dart, HomeScreen, placeholders, widget_test.dart | A, B: pass | Wrapped HomeScreen header for 2.0x text-scale; removed unused var in theme.dart |
