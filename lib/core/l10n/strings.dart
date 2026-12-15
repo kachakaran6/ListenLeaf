@@ -105,9 +105,23 @@ class AppStrings {
   static const cancel = 'Cancel';
   static const settingsClearedNotice = 'Preferences reset';
 
-  // Packs stub
+  // Packs
   static const packsTitle = 'Language packs';
-  static const packsComingSoon = 'Offline translation packs will be managed here.';
+  static const packsWifiHint =
+      'Download packs once over Wi-Fi. After that, translation works 100% offline.';
+  static const packsDependencyNote =
+      'Translating between हिंदी and ગુજરાતી also requires the English pack.';
+  static const packsStatusReady = 'Ready offline';
+  static const packsStatusDownloading = 'Downloading...';
+  static const packsStatusMissing = 'Not downloaded';
+  static const packsDownload = 'Download';
+  static const packsDelete = 'Delete';
+  static const packsDownloadFailed = 'Download failed. Check Wi-Fi and try again.';
+  static const packsPromptTitle = 'Language pack needed';
+  static const packsPromptBody =
+      'Download the offline translation pack to read this page in another language. Original text remains available offline.';
+  static const packsOpenManager = 'Download language packs';
+  static const translating = 'Translating...';
 
   // Scan & review
   static const scanReviewTitle = 'Review page';

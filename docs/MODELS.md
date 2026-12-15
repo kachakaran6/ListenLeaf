@@ -15,6 +15,7 @@ Purpose: when a bug appears you know which model wrote it, and which model's hab
 | M7 | FileStore, AppDatabase, SqflitePageRepository, LibraryScreen, 5 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Used FakePageRepository in widget_test to avoid sqflite FFI FakeAsync timeout |
 | M8 | ReaderState, ReaderNotifier, ReaderScreen, 3 widget tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Clean 15% accent highlight + 4dp left bar, focus mode, auto-scroll, chrome auto-hide |
 | M9 | TtsEngine, FlutterTtsEngine, TtsController, VoiceMissingDialog, 5 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified flutter_tts 4.2.5 API in pub cache; real-device audio unverified |
+| M10 | TranslationService, PacksScreen, PacksPromptDialog, Reader chips, 5 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified google_mlkit_translation 1.0.3 API; enforced isModelDownloaded before translateText |
 
 ## Habit watch-list (add observations)
 - Plugins with fast-moving APIs (flutter_tts, google_mlkit_*, image_cropper): models often recall old method names. Always check the installed version's source.

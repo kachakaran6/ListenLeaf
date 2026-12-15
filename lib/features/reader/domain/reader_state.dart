@@ -46,6 +46,7 @@ class ReaderState {
     this.currentIndex = 0,
     this.focusMode = true,
     this.isLoading = true,
+    this.isTranslating = false,
     this.isPlaying = false,
     this.chromeVisible = true,
     this.isSaved = false,
@@ -62,6 +63,7 @@ class ReaderState {
   final int currentIndex;
   final bool focusMode;
   final bool isLoading;
+  final bool isTranslating;
   final bool isPlaying;
   final bool chromeVisible;
   final bool isSaved;
@@ -89,6 +91,7 @@ class ReaderState {
     int? currentIndex,
     bool? focusMode,
     bool? isLoading,
+    bool? isTranslating,
     bool? isPlaying,
     bool? chromeVisible,
     bool? isSaved,
@@ -107,6 +110,7 @@ class ReaderState {
       currentIndex: currentIndex ?? this.currentIndex,
       focusMode: focusMode ?? this.focusMode,
       isLoading: isLoading ?? this.isLoading,
+      isTranslating: isTranslating ?? this.isTranslating,
       isPlaying: isPlaying ?? this.isPlaying,
       chromeVisible: chromeVisible ?? this.chromeVisible,
       isSaved: isSaved ?? this.isSaved,

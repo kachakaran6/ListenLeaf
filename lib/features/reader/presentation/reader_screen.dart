@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/theme.dart';
+import '../../../core/utils/script_detector.dart';
 import '../../../core/widgets/state_views.dart';
 import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../translation/presentation/packs_prompt_dialog.dart';
 import '../domain/reader_state.dart';
 import 'reader_provider.dart';
 import 'tts_controller.dart';
@@ -203,10 +206,55 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
       );
     }
 
-    return ListView.builder(
-      padding: const EdgeInsets.symmetric(horizontal: LL.s3, vertical: LL.s4),
-      itemCount: state.lines.length,
-      itemBuilder: (context, index) {
+    return Column(
+      children: [
+        if (state.chromeVisible)
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.fromLTRB(LL.s3, LL.s1, LL.s3, LL.s1),
+            child: Row(
+              children: [
+                _translationChip(
+                  context,
+                  notifier,
+                  label: AppStrings.readerShowOriginal,
+                  selected: state.targetLanguage == null,
+                  target: null,
+                ),
+                const SizedBox(width: LL.s1),
+                _translationChip(
+                  context,
+                  notifier,
+                  label: AppStrings.settingsLangEn,
+                  selected: state.targetLanguage == PageLanguage.en,
+                  target: PageLanguage.en,
+                ),
+                const SizedBox(width: LL.s1),
+                _translationChip(
+                  context,
+                  notifier,
+                  label: AppStrings.settingsLangHi,
+                  selected: state.targetLanguage == PageLanguage.hi,
+                  target: PageLanguage.hi,
+                ),
+                const SizedBox(width: LL.s1),
+                _translationChip(
+                  context,
+                  notifier,
+                  label: AppStrings.settingsLangGu,
+                  selected: state.targetLanguage == PageLanguage.gu,
+                  target: PageLanguage.gu,
+                ),
+              ],
+            ),
+          ),
+        if (state.isTranslating) const LinearProgressIndicator(),
+        Expanded(
+          child: ListView.builder(
+            padding:
+                const EdgeInsets.symmetric(horizontal: LL.s3, vertical: LL.s2),
+            itemCount: state.lines.length,
+            itemBuilder: (context, index) {
         final line = state.lines[index];
         final isActive = index == state.currentIndex;
         final opacity = (!state.focusMode || isActive) ? 1.0 : 0.38;
@@ -276,6 +324,33 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
             ),
           ),
         );
+      },
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _translationChip(
+    BuildContext context,
+    ReaderNotifier notifier, {
+    required String label,
+    required bool selected,
+    required PageLanguage? target,
+  }) {
+    return ChoiceChip(
+      label: Text(label),
+      selected: selected,
+      onSelected: (_) async {
+        final ok = await notifier.setTargetLanguage(target);
+        if (!ok && context.mounted) {
+          await showDialog<void>(
+            context: context,
+            builder: (_) => PacksPromptDialog(
+              onOpenManager: () => context.push('/settings/packs'),
+            ),
+          );
+        }
       },
     );
   }

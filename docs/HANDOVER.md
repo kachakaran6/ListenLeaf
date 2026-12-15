@@ -4,12 +4,12 @@
 ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner uses Windows. Agent: Antigravity (overnight). Planned project root: `D:\ListenLeaf` (any path is fine; keep it free of spaces).
 
 ## Current state  (update me)
-- Date/time of last update: 2026-12-16 04:29 IST
-- Last completed milestone: M9
-- Currently working on: M10
-- Build status: `flutter analyze` clean, `flutter test` green (55/55), `flutter build apk --debug` green
-- Tests: 55/50+ -> 55/55 passing (22 text core, 4 image prep, 10 OCR/coordinator, 5 library repo, 3 reader UI, 5 TTS controller, 3 settings repo, 3 widget)
-- Branch / last commit: main (M9)
+- Date/time of last update: 2026-12-16 04:32 IST
+- Last completed milestone: M10
+- Currently working on: M11
+- Build status: `flutter analyze` clean, `flutter test` green (60/60), `flutter build apk --debug` green
+- Tests: 60/60 passing (22 text core, 4 image prep, 10 OCR/coordinator, 5 library repo, 3 reader UI, 5 TTS controller, 5 translation/packs, 3 settings repo, 3 widget)
+- Branch / last commit: main (M10)
 
 ## Environment facts (fill in as discovered)
 - Flutter version: 3.44.8 (stable)   Dart: 3.12.2   Android SDK/NDK: Android SDK 37.0.0   Java: bundled with Android toolchain
@@ -27,6 +27,7 @@ ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner
 - M7: Implemented FileStore (320px isolate thumbnails), AppDatabase (sqflite `pages` table), SqflitePageRepository, LibraryNotifier, LibraryScreen (search, favorites, grid/list, rename, delete+undo), Save to Library from scan flow, and 5 repository tests.
 - M8: Implemented ReaderState, ReaderNotifier, ReaderScreen (15% accent highlight + 4dp left bar, Focus Mode dimming, auto-center scroll, chrome auto-hide, per-line original/translated toggle), wired `/reader/:pageId` from scan & library, and 3 widget tests.
 - M9: Implemented TtsEngine, FlutterTtsEngine (offline voice check, speed/pitch mapping), TtsController (play/pause/prev/next/repeat/auto-advance/gap cancel token, haptic on play/pause), VoiceMissingDialog, Android TTS manifest queries, and 5 unit tests. Note: real-device TTS & voice pack behavior on `I2011` is NOT VERIFIED via automated test.
+- M10: Implemented TranslationService, MlKitTranslationService (checks `isModelDownloaded` + D12 English pivot before translating), PacksNotifier, PacksScreen, PacksPromptDialog, Reader language chips + session cache, Android INTERNET + `allowBackup="false"`, and 5 unit/widget tests. Note: real-device ML Kit translation download & airplane-mode playback on `I2011` is NOT VERIFIED via automated test.
 
 ## In progress
 (empty)

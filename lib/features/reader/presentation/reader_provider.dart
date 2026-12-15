@@ -8,12 +8,14 @@ import '../../library/domain/saved_page.dart';
 import '../../library/presentation/library_provider.dart';
 import '../../scan/presentation/scan_flow_provider.dart';
 import '../../settings/presentation/settings_provider.dart';
+import '../../translation/presentation/packs_provider.dart';
 import '../domain/reader_state.dart';
 
 class ReaderNotifier extends Notifier<ReaderState> {
   ReaderNotifier(this.pageId);
   final String pageId;
   Timer? _chromeTimer;
+  final Map<PageLanguage, List<String>> _translationCache = {};
 
   @override
   ReaderState build() {
@@ -156,6 +158,44 @@ class ReaderNotifier extends Notifier<ReaderState> {
       lines: updated,
       targetLanguage: targetLanguage,
       clearTargetLanguage: targetLanguage == null,
+    );
+  }
+
+  Future<bool> setTargetLanguage(PageLanguage? target) async {
+    if (target == null || target == state.originalLanguage) {
+      applyTranslations(translatedLines: const [], targetLanguage: null);
+      return true;
+    }
+
+    final cached = _translationCache[target];
+    if (cached != null) {
+      applyTranslations(translatedLines: cached, targetLanguage: target);
+      return true;
+    }
+
+    state = state.copyWith(isTranslating: true);
+    final originals = state.lines.map((l) => l.originalText).toList();
+    final res = await ref.read(translationServiceProvider).translateLines(
+          originals,
+          from: state.originalLanguage,
+          to: target,
+        );
+
+    return res.when(
+      ok: (translated) {
+        _translationCache[target] = translated;
+        state = state.copyWith(isTranslating: false);
+        applyTranslations(translatedLines: translated, targetLanguage: target);
+        return true;
+      },
+      err: (f) {
+        state = state.copyWith(isTranslating: false);
+        if (f is PackMissing) {
+          return false;
+        }
+        state = state.copyWith(failure: f);
+        return true;
+      },
     );
   }
 
