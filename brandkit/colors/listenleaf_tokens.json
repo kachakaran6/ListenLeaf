@@ -1,0 +1,129 @@
+{
+  "neutrals": {
+    "L": {
+      "bg": "#F7F8FA",
+      "surface": "#FFFFFF",
+      "text": "#1B1F2A",
+      "muted": "#6B7280"
+    },
+    "D": {
+      "bg": "#0F1220",
+      "surface": "#171B2D",
+      "text": "#ECEFF7",
+      "muted": "#9AA3B8"
+    }
+  },
+  "accents": {
+    "indigo": {
+      "name": "Focus Indigo",
+      "brand": "#4F46E5",
+      "L": {
+        "fill": "#4F46E5",
+        "deep": "#3730A3",
+        "text": "#4338CA",
+        "on": "#FFFFFF",
+        "on_ratio": 6.29,
+        "text_on_bg": 7.44,
+        "text_on_surface": 7.9
+      },
+      "D": {
+        "fill": "#818CF8",
+        "deep": "#4F46E5",
+        "text": "#A5B4FC",
+        "on": "#14172A",
+        "on_ratio": 5.94,
+        "text_on_bg": 9.34,
+        "text_on_surface": 8.56
+      }
+    },
+    "green": {
+      "name": "Leaf Green",
+      "brand": "#16A34A",
+      "L": {
+        "fill": "#15803D",
+        "deep": "#166534",
+        "text": "#15803D",
+        "on": "#FFFFFF",
+        "on_ratio": 5.02,
+        "text_on_bg": 4.72,
+        "text_on_surface": 5.02
+      },
+      "D": {
+        "fill": "#4ADE80",
+        "deep": "#16A34A",
+        "text": "#86EFAC",
+        "on": "#14172A",
+        "on_ratio": 10.16,
+        "text_on_bg": 13.26,
+        "text_on_surface": 12.15
+      }
+    },
+    "teal": {
+      "name": "Ocean Teal",
+      "brand": "#0D9488",
+      "L": {
+        "fill": "#0F766E",
+        "deep": "#115E59",
+        "text": "#0F766E",
+        "on": "#FFFFFF",
+        "on_ratio": 5.47,
+        "text_on_bg": 5.15,
+        "text_on_surface": 5.47
+      },
+      "D": {
+        "fill": "#2DD4BF",
+        "deep": "#0D9488",
+        "text": "#5EEAD4",
+        "on": "#14172A",
+        "on_ratio": 9.51,
+        "text_on_bg": 12.59,
+        "text_on_surface": 11.53
+      }
+    },
+    "amber": {
+      "name": "Sunrise Amber",
+      "brand": "#F59E0B",
+      "L": {
+        "fill": "#F59E0B",
+        "deep": "#B45309",
+        "text": "#B45309",
+        "on": "#14172A",
+        "on_ratio": 8.25,
+        "text_on_bg": 4.73,
+        "text_on_surface": 5.02
+      },
+      "D": {
+        "fill": "#FBBF24",
+        "deep": "#D97706",
+        "text": "#FCD34D",
+        "on": "#14172A",
+        "on_ratio": 10.61,
+        "text_on_bg": 12.91,
+        "text_on_surface": 11.83
+      }
+    },
+    "rose": {
+      "name": "Berry Rose",
+      "brand": "#E11D48",
+      "L": {
+        "fill": "#E11D48",
+        "deep": "#9F1239",
+        "text": "#BE123C",
+        "on": "#FFFFFF",
+        "on_ratio": 4.7,
+        "text_on_bg": 5.91,
+        "text_on_surface": 6.29
+      },
+      "D": {
+        "fill": "#FB7185",
+        "deep": "#E11D48",
+        "text": "#FDA4AF",
+        "on": "#14172A",
+        "on_ratio": 6.58,
+        "text_on_bg": 9.85,
+        "text_on_surface": 9.02
+      }
+    }
+  },
+  "default_accent": "indigo"
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 512" width="1500" height="512"><defs></defs><g transform="translate(-117 -41) scale(.62)"><g transform="translate(-2 54)">
+<mask id="ml" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><rect width="1024" height="1024" fill="#fff"/>
+<path d="M512 722 C560 620 640 530 740 478" stroke="#000" stroke-width="16" stroke-linecap="round" fill="none"/>
+<path d="M286 548 C340 540 410 544 460 566" stroke="#000" stroke-width="16" stroke-linecap="round" fill="none"/>
+<path d="M286 600 C340 592 410 596 460 618" stroke="#000" stroke-width="16" stroke-linecap="round" fill="none"/></mask>
+<g mask="url(#ml)"><path d="M512 722 C450 686 340 672 236 692 L236 468 C340 448 450 462 512 504 Z" fill="#818CF8"/><path d="M512 722 C522 590 610 462 792 430 C800 590 710 700 512 722 Z" fill="#4ADE80"/></g>
+<path d="M450.4 371.6 A92 92 0 0 1 573.6 371.6" stroke="#818CF8" stroke-opacity="1.0" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M404.9 321.1 A160 160 0 0 1 619.1 321.1" stroke="#818CF8" stroke-opacity="0.78" stroke-width="36" stroke-linecap="round" fill="none"/><path d="M359.4 270.6 A228 228 0 0 1 664.6 270.6" stroke="#818CF8" stroke-opacity="0.55" stroke-width="36" stroke-linecap="round" fill="none"/></g></g><text x="420" y="290" font-family="Poppins, sans-serif" font-weight="700" font-size="150" fill="#ECEFF7">ListenLeaf</text><text x="424" y="380" font-family="Inter, sans-serif" font-weight="500" font-size="56" fill="#9AA3B8">Read it. Hear it. Learn it.</text></svg>
