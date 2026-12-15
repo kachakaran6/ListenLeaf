@@ -8,6 +8,8 @@ import '../../settings/presentation/settings_provider.dart';
 import '../data/image_capture_service.dart';
 import '../data/image_prep_service.dart';
 import '../data/mlkit_ocr_engine.dart';
+import '../data/ocr_coordinator.dart';
+import '../data/tesseract_ocr_engine.dart';
 import '../domain/image_prep_result.dart';
 import '../domain/ocr_engine.dart';
 
@@ -76,7 +78,22 @@ final imageCaptureServiceProvider =
     Provider<ImageCaptureService>((ref) => ImageCaptureService());
 final imagePrepServiceProvider =
     Provider<ImagePrepService>((ref) => ImagePrepService());
-final ocrEngineProvider = Provider<OcrEngine>((ref) => MlKitOcrEngine());
+final mlKitOcrEngineProvider = Provider<OcrEngine>((ref) => MlKitOcrEngine());
+final tesseractOcrEngineProvider =
+    Provider<TesseractOcrEngine>((ref) => TesseractOcrEngine());
+final ocrCoordinatorProvider = Provider<OcrCoordinator>((ref) {
+  final mlKit = ref.read(mlKitOcrEngineProvider);
+  final tess = ref.read(tesseractOcrEngineProvider);
+  return OcrCoordinator(
+    mlKitEngine: mlKit,
+    tesseractEngine: tess,
+    tesseractAutoFallback: (path) => tess.recognize(
+      path,
+      PageLanguage.gu,
+      overrideTessLang: 'guj+hin+eng',
+    ),
+  );
+});
 
 class ScanFlowNotifier extends Notifier<ScanFlowState> {
   @override
@@ -167,14 +184,8 @@ class ScanFlowNotifier extends Notifier<ScanFlowState> {
     if (path == null) return;
 
     state = state.copyWith(step: ScanStep.recognising);
-    final targetLang = switch (state.selectedLanguage) {
-      DefaultPageLanguage.hi => PageLanguage.hi,
-      DefaultPageLanguage.gu => PageLanguage.gu,
-      DefaultPageLanguage.en || DefaultPageLanguage.auto => PageLanguage.en,
-    };
-
-    final engine = ref.read(ocrEngineProvider);
-    final result = await engine.recognize(path, targetLang);
+    final coordinator = ref.read(ocrCoordinatorProvider);
+    final result = await coordinator.recognize(path, state.selectedLanguage);
     result.when(
       ok: (ocr) {
         state = state.copyWith(step: ScanStep.done, ocrResult: ocr);

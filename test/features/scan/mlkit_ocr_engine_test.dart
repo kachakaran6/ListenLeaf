@@ -4,6 +4,7 @@ import 'package:listenleaf/core/utils/line_splitter.dart';
 import 'package:listenleaf/core/utils/result.dart';
 import 'package:listenleaf/core/utils/script_detector.dart';
 import 'package:listenleaf/features/scan/data/mlkit_ocr_engine.dart';
+import 'package:listenleaf/features/scan/data/ocr_coordinator.dart';
 import 'package:listenleaf/features/scan/domain/ocr_engine.dart';
 import 'package:listenleaf/features/scan/presentation/scan_flow_provider.dart';
 import 'package:listenleaf/features/settings/domain/app_settings.dart';
@@ -78,18 +79,19 @@ void main() {
   });
 
   test('ScanFlowNotifier transitions to done on OCR success', () async {
+    final fake = _FakeOcrEngine(
+      const Ok(
+        OcrResult(
+          lines: [TextLine(index: 0, text: 'Hello world.')],
+          language: PageLanguage.en,
+          rawText: 'Hello world.',
+        ),
+      ),
+    );
     final container = ProviderContainer(
       overrides: [
-        ocrEngineProvider.overrideWithValue(
-          _FakeOcrEngine(
-            const Ok(
-              OcrResult(
-                lines: [TextLine(index: 0, text: 'Hello world.')],
-                language: PageLanguage.en,
-                rawText: 'Hello world.',
-              ),
-            ),
-          ),
+        ocrCoordinatorProvider.overrideWithValue(
+          OcrCoordinator(mlKitEngine: fake, tesseractEngine: fake),
         ),
       ],
     );
@@ -109,9 +111,12 @@ void main() {
   });
 
   test('ScanFlowNotifier transitions to ocrEmpty on OcrEmpty', () async {
+    final fake = _FakeOcrEngine(const Err(OcrEmpty()));
     final container = ProviderContainer(
       overrides: [
-        ocrEngineProvider.overrideWithValue(_FakeOcrEngine(const Err(OcrEmpty()))),
+        ocrCoordinatorProvider.overrideWithValue(
+          OcrCoordinator(mlKitEngine: fake, tesseractEngine: fake),
+        ),
       ],
     );
     addTearDown(container.dispose);

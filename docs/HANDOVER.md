@@ -4,12 +4,12 @@
 ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner uses Windows. Agent: Antigravity (overnight). Planned project root: `D:\ListenLeaf` (any path is fine; keep it free of spaces).
 
 ## Current state  (update me)
-- Date/time of last update: 2026-12-16 01:16 IST
-- Last completed milestone: M5
-- Currently working on: M6
-- Build status: `flutter analyze` clean, `flutter test` green (37/37), `flutter build apk --debug` green
-- Tests: 37/37 passing (22 text core, 4 image prep, 5 OCR/scan flow, 3 settings repo, 3 widget)
-- Branch / last commit: main (M5)
+- Date/time of last update: 2026-12-16 01:20 IST
+- Last completed milestone: M6
+- Currently working on: M7
+- Build status: `flutter analyze` clean, `flutter test` green (42/42), `flutter build apk --debug` green (308.6 MB universal debug APK)
+- Tests: 42/42 passing (22 text core, 4 image prep, 10 OCR/coordinator, 3 settings repo, 3 widget)
+- Branch / last commit: main (M6)
 
 ## Environment facts (fill in as discovered)
 - Flutter version: 3.44.8 (stable)   Dart: 3.12.2   Android SDK/NDK: Android SDK 37.0.0   Java: bundled with Android toolchain
@@ -23,6 +23,7 @@ ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner
 - M3: Implemented Result/AppFailure, ScriptDetector, LineSplitter (block ordering, hyphen-break merging, En/Hi/Gu sentence splitting, wrapping), and 22 unit tests.
 - M4: Configured CAMERA permission + UCropActivity, implemented PermissionService, ImageCaptureService, ImagePrepService (isolate auto-contrast + blur/dark scoring), ScanFlowNotifier, ScanReviewScreen, and 4 image prep unit tests.
 - M5: Implemented OcrEngine, MlKitOcrEngine (Latin + Devanagari with Android `text-recognition-devanagari:16.0.1` and `minSdk >= 21`), language chips & OCR states in ScanReviewScreen, sample images in `test_assets/`, and 5 unit tests.
+- M6: Implemented TesseractOcrEngine (`guj+eng`, `hin+eng`, `eng`), OcrCoordinator with Auto script-fallback heuristic (D6), Gujarati sample image, and 5 unit tests. Note: on-device Gujarati OCR accuracy on real device `I2011` is NOT VERIFIED via automated test (run manually on device).
 
 ## In progress
 (empty)
