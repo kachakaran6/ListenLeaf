@@ -347,7 +347,7 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                         child: TextButton(
                           onPressed: () => notifier.toggleLineViewMode(index),
                           style: TextButton.styleFrom(
-                            minimumSize: const Size(LL.minTap, 36),
+                            minimumSize: const Size(LL.minTap, LL.minTap),
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                           ),
                           child: Text(

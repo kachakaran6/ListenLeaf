@@ -234,6 +234,7 @@ class _CardActions extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PopupMenuButton<String>(
+      tooltip: AppStrings.moreOptions,
       icon: const Icon(Symbols.more_vert),
       onSelected: (value) async {
         if (value == 'rename') {

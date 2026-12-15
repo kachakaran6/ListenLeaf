@@ -54,7 +54,7 @@ class EmptyView extends StatelessWidget {
     final t = ListenLeafTheme.of(context);
     final theme = Theme.of(context);
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(LL.s4),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -112,7 +112,7 @@ class ErrorView extends StatelessWidget {
     final t = ListenLeafTheme.of(context);
     final theme = Theme.of(context);
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(LL.s4),
         child: Column(
           mainAxisSize: MainAxisSize.min,

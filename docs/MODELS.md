@@ -17,6 +17,7 @@ Purpose: when a bug appears you know which model wrote it, and which model's hab
 | M9 | TtsEngine, FlutterTtsEngine, TtsController, VoiceMissingDialog, 5 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified flutter_tts 4.2.5 API in pub cache; real-device audio unverified |
 | M10 | TranslationService, PacksScreen, PacksPromptDialog, Reader chips, 5 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified google_mlkit_translation 1.0.3 API; enforced isModelDownloaded before translateText |
 | M11 | EditTextScreen, rename, share_plus 13.3.1, Clear all data, 3 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified SharePlus.instance.share(ShareParams) API in pub cache |
+| M12 | Polish, a11y, 48dp targets, WCAG AA & 2.0x text-scale tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Fixed 2.0x text-scale vertical overflow in EmptyView/ErrorView |
 
 ## Habit watch-list (add observations)
 - Plugins with fast-moving APIs (flutter_tts, google_mlkit_*, image_cropper): models often recall old method names. Always check the installed version's source.

@@ -4,12 +4,12 @@
 ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner uses Windows. Agent: Antigravity (overnight). Planned project root: `D:\ListenLeaf` (any path is fine; keep it free of spaces).
 
 ## Current state  (update me)
-- Date/time of last update: 2026-12-16 04:36 IST
-- Last completed milestone: M11
-- Currently working on: M12
-- Build status: `flutter analyze` clean, `flutter test` green (63/63), `flutter build apk --debug` green
-- Tests: 63/63 passing (22 text core, 4 image prep, 10 OCR/coordinator, 5 library repo, 3 reader UI, 5 TTS controller, 5 translation/packs, 3 edit/share/clear, 3 settings repo, 3 widget)
-- Branch / last commit: main (M11)
+- Date/time of last update: 2026-12-16 04:39 IST
+- Last completed milestone: M12
+- Currently working on: M13
+- Build status: `flutter analyze` clean, `flutter test` green (65/65), `flutter build apk --debug` green
+- Tests: 65/65 passing (22 text core, 4 image prep, 10 OCR/coordinator, 5 library repo, 3 reader UI, 5 TTS controller, 5 translation/packs, 3 edit/share/clear, 3 settings repo, 3 widget, 2 a11y/contrast)
+- Branch / last commit: main (M12)
 
 ## Environment facts (fill in as discovered)
 - Flutter version: 3.44.8 (stable)   Dart: 3.12.2   Android SDK/NDK: Android SDK 37.0.0   Java: bundled with Android toolchain
@@ -29,6 +29,7 @@ ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner
 - M9: Implemented TtsEngine, FlutterTtsEngine (offline voice check, speed/pitch mapping), TtsController (play/pause/prev/next/repeat/auto-advance/gap cancel token, haptic on play/pause), VoiceMissingDialog, Android TTS manifest queries, and 5 unit tests. Note: real-device TTS & voice pack behavior on `I2011` is NOT VERIFIED via automated test.
 - M10: Implemented TranslationService, MlKitTranslationService (checks `isModelDownloaded` + D12 English pivot before translating), PacksNotifier, PacksScreen, PacksPromptDialog, Reader language chips + session cache, Android INTERNET + `allowBackup="false"`, and 5 unit/widget tests. Note: real-device ML Kit translation download & airplane-mode playback on `I2011` is NOT VERIFIED via automated test.
 - M11: Implemented EditTextScreen (persists edits and re-splits lines), renamePage, SharePlus.instance.share in ReaderScreen, full Clear all data (DB + files + prefs) in SettingsScreen, and 3 tests.
+- M12: Audited tokens/motion/tap targets/a11y, made EmptyView/ErrorView scrollable for 2.0x text scale, set 48dp min tap target on Reader per-line toggle, added WCAG AA contrast & multi-screen text-scale tests (65/65 passing).
 
 ## In progress
 (empty)

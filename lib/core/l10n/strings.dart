@@ -41,6 +41,7 @@ class AppStrings {
   static const rename = 'Rename';
   static const delete = 'Delete';
   static const undo = 'Undo';
+  static const moreOptions = 'More options';
   static const libraryDeleted = 'Page deleted';
   static const saveToLibrary = 'Save to Library';
   static const savedToLibrary = 'Saved to Library';
