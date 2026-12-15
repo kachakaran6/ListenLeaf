@@ -4,12 +4,12 @@
 ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner uses Windows. Agent: Antigravity (overnight). Planned project root: `D:\ListenLeaf` (any path is fine; keep it free of spaces).
 
 ## Current state  (update me)
-- Date/time of last update: 2026-12-16 01:10 IST
-- Last completed milestone: M3
-- Currently working on: M4
-- Build status: `flutter analyze` clean, `flutter test` green (28/28), `flutter build apk --debug` green
-- Tests: 28/28 passing (22 text core, 3 settings repo, 3 widget)
-- Branch / last commit: main (M3)
+- Date/time of last update: 2026-12-16 01:13 IST
+- Last completed milestone: M4
+- Currently working on: M5
+- Build status: `flutter analyze` clean, `flutter test` green (32/32), `flutter build apk --debug` green
+- Tests: 32/32 passing (22 text core, 4 image prep, 3 settings repo, 3 widget)
+- Branch / last commit: main (M4)
 
 ## Environment facts (fill in as discovered)
 - Flutter version: 3.44.8 (stable)   Dart: 3.12.2   Android SDK/NDK: Android SDK 37.0.0   Java: bundled with Android toolchain
@@ -21,6 +21,7 @@ ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner
 - M1: Copied brandkit theme & widgets, built 3-tab go_router shell, HomeScreen (3D ChunkyButtons, logo, tagline), shared Loading/Empty/Error views, and debug Theme Gallery.
 - M2: Implemented AppSettings, PrefsSettingsRepository, Riverpod settings/theme providers, full SettingsScreen with live preview, 5-accent picker, typography/audio sliders, PacksStubScreen, and 3 repository unit tests.
 - M3: Implemented Result/AppFailure, ScriptDetector, LineSplitter (block ordering, hyphen-break merging, En/Hi/Gu sentence splitting, wrapping), and 22 unit tests.
+- M4: Configured CAMERA permission + UCropActivity, implemented PermissionService, ImageCaptureService, ImagePrepService (isolate auto-contrast + blur/dark scoring), ScanFlowNotifier, ScanReviewScreen, and 4 image prep unit tests.
 
 ## In progress
 (empty)

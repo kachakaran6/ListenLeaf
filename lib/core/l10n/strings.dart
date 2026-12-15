@@ -75,6 +75,28 @@ class AppStrings {
   static const packsTitle = 'Language packs';
   static const packsComingSoon = 'Offline translation packs will be managed here.';
 
+  // Scan & review
+  static const scanReviewTitle = 'Review page';
+  static const cropPageTitle = 'Crop & rotate';
+  static const scanPicking = 'Opening image...';
+  static const scanPreparing = 'Enhancing page...';
+  static const scanPermissionTitle = 'Camera permission needed';
+  static const scanPermissionBody =
+      'ListenLeaf needs camera access to photograph book pages. Nothing is uploaded.';
+  static const scanPermissionPermanentBody =
+      'Camera permission is disabled. Open app settings to allow camera access.';
+  static const openSettings = 'Open settings';
+  static const scanQualityBlurryDark =
+      'This photo looks blurry and dark. Retake for clearer text, or use anyway.';
+  static const scanQualityBlurry =
+      'This photo looks a bit blurry. Retake for clearer text, or use anyway.';
+  static const scanQualityDark =
+      'This photo looks dark. Retake in better light, or use anyway.';
+  static const retake = 'Retake';
+  static const useAnyway = 'Use anyway';
+  static const readPage = 'Read Page';
+  static const scanCancelled = 'No image selected';
+
   // Dev Theme Gallery
   static const themeGalleryTitle = 'Theme Gallery';
   static const themeGalleryLight = 'Light';

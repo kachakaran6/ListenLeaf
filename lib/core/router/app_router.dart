@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../features/library/presentation/library_screen.dart';
 import '../../features/scan/presentation/home_screen.dart';
+import '../../features/scan/presentation/scan_review_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../features/translation/presentation/packs_screen.dart';
 import '../widgets/app_shell.dart';
@@ -41,6 +42,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/scan/review',
+        builder: (context, state) => const ScanReviewScreen(),
       ),
       GoRoute(
         path: '/settings/packs',

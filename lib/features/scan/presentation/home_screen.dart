@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/l10n/strings.dart';
@@ -7,12 +8,26 @@ import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/chunky_button.dart';
 import '../../../core/widgets/listenleaf_logo.dart';
+import 'scan_flow_provider.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
+  Future<void> _startScan(BuildContext context, WidgetRef ref, bool fromCamera) async {
+    final theme = Theme.of(context);
+    final opened = await ref.read(scanFlowProvider.notifier).startScan(
+          fromCamera: fromCamera,
+          cropTitle: AppStrings.cropPageTitle,
+          toolbarColor: theme.colorScheme.surface,
+          toolbarWidgetColor: theme.colorScheme.onSurface,
+        );
+    if (opened && context.mounted) {
+      context.push('/scan/review');
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = ListenLeafTheme.of(context);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
@@ -111,18 +126,14 @@ class HomeScreen extends StatelessWidget {
                     ChunkyButton(
                       label: AppStrings.scanPage,
                       icon: Symbols.photo_camera,
-                      onPressed: () {
-                        // Wired in M4
-                      },
+                      onPressed: () => _startScan(context, ref, true),
                     ),
                     const SizedBox(height: LL.s2),
                     ChunkyButton(
                       label: AppStrings.uploadImage,
                       icon: Symbols.photo_library,
                       tone: ChunkyTone.neutral,
-                      onPressed: () {
-                        // Wired in M4
-                      },
+                      onPressed: () => _startScan(context, ref, false),
                     ),
                     if (kDebugMode) ...[
                       const SizedBox(height: LL.s2),
