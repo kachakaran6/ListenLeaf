@@ -45,6 +45,20 @@ class AppStrings {
   static const saveToLibrary = 'Save to Library';
   static const savedToLibrary = 'Saved to Library';
 
+  // Reader
+  static const readerTitle = 'Reader';
+  static const readerDraftTitle = 'Scanned Page';
+  static const readerFocusMode = 'Focus mode';
+  static const readerOpenReader = 'Open Reader';
+  static const readerNoLines = 'No lines to read';
+  static const readerPlay = 'Play';
+  static const readerPause = 'Pause';
+  static const readerPrev = 'Previous line';
+  static const readerNext = 'Next line';
+  static const readerRepeat = 'Repeat line';
+  static const readerShowOriginal = 'Original';
+  static const readerShowTranslated = 'Translated';
+
   // Settings
   static const settingsTitle = 'Settings';
   static const settingsAppearance = 'Appearance';

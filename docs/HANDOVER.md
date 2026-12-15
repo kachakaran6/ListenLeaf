@@ -4,12 +4,12 @@
 ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner uses Windows. Agent: Antigravity (overnight). Planned project root: `D:\ListenLeaf` (any path is fine; keep it free of spaces).
 
 ## Current state  (update me)
-- Date/time of last update: 2026-12-16 04:22 IST
-- Last completed milestone: M7
-- Currently working on: M8
-- Build status: `flutter analyze` clean, `flutter test` green (47/47), `flutter build apk --debug` green
-- Tests: 47/47 passing (22 text core, 4 image prep, 10 OCR/coordinator, 5 library repo, 3 settings repo, 3 widget)
-- Branch / last commit: main (M7)
+- Date/time of last update: 2026-12-16 04:26 IST
+- Last completed milestone: M8
+- Currently working on: M9
+- Build status: `flutter analyze` clean, `flutter test` green (50/50), `flutter build apk --debug` green
+- Tests: 50/50 passing (22 text core, 4 image prep, 10 OCR/coordinator, 5 library repo, 3 reader UI, 3 settings repo, 3 widget)
+- Branch / last commit: main (M8)
 
 ## Environment facts (fill in as discovered)
 - Flutter version: 3.44.8 (stable)   Dart: 3.12.2   Android SDK/NDK: Android SDK 37.0.0   Java: bundled with Android toolchain
@@ -25,6 +25,7 @@ ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner
 - M5: Implemented OcrEngine, MlKitOcrEngine (Latin + Devanagari with Android `text-recognition-devanagari:16.0.1` and `minSdk >= 21`), language chips & OCR states in ScanReviewScreen, sample images in `test_assets/`, and 5 unit tests.
 - M6: Implemented TesseractOcrEngine (`guj+eng`, `hin+eng`, `eng`), OcrCoordinator with Auto script-fallback heuristic (D6), Gujarati sample image, and 5 unit tests. Note: on-device Gujarati OCR accuracy on real device `I2011` is NOT VERIFIED via automated test (run manually on device).
 - M7: Implemented FileStore (320px isolate thumbnails), AppDatabase (sqflite `pages` table), SqflitePageRepository, LibraryNotifier, LibraryScreen (search, favorites, grid/list, rename, delete+undo), Save to Library from scan flow, and 5 repository tests.
+- M8: Implemented ReaderState, ReaderNotifier, ReaderScreen (15% accent highlight + 4dp left bar, Focus Mode dimming, auto-center scroll, chrome auto-hide, per-line original/translated toggle), wired `/reader/:pageId` from scan & library, and 3 widget tests.
 
 ## In progress
 (empty)

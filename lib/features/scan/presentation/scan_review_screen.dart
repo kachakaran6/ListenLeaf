@@ -267,27 +267,40 @@ class _OcrPreviewList extends ConsumerWidget {
         if (ocr != null)
           Padding(
             padding: const EdgeInsets.all(LL.s3),
-            child: ChunkyButton(
-              label: AppStrings.saveToLibrary,
-              icon: Symbols.bookmark_add,
-              onPressed: () async {
-                final firstLine = lines.isNotEmpty ? lines.first.text : AppStrings.appName;
-                final title = firstLine.length > 40
-                    ? '${firstLine.substring(0, 40)}...'
-                    : firstLine;
-                await ref.read(libraryProvider.notifier).savePage(
-                      title: title,
-                      language: ocr.language,
-                      sourceImagePath: state.enhancedPath ?? '',
-                      text: ocr.rawText,
-                    );
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text(AppStrings.savedToLibrary)),
-                  );
-                  context.go('/library');
-                }
-              },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                ChunkyButton(
+                  label: AppStrings.readerOpenReader,
+                  icon: Symbols.auto_stories,
+                  onPressed: () => context.push('/reader/draft'),
+                ),
+                const SizedBox(height: LL.s2),
+                ChunkyButton(
+                  label: AppStrings.saveToLibrary,
+                  icon: Symbols.bookmark_add,
+                  tone: ChunkyTone.neutral,
+                  onPressed: () async {
+                    final firstLine =
+                        lines.isNotEmpty ? lines.first.text : AppStrings.appName;
+                    final title = firstLine.length > 40
+                        ? '${firstLine.substring(0, 40)}...'
+                        : firstLine;
+                    await ref.read(libraryProvider.notifier).savePage(
+                          title: title,
+                          language: ocr.language,
+                          sourceImagePath: state.enhancedPath ?? '',
+                          text: ocr.rawText,
+                        );
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text(AppStrings.savedToLibrary)),
+                      );
+                      context.go('/library');
+                    }
+                  },
+                ),
+              ],
             ),
           ),
       ],

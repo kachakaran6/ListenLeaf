@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -145,9 +146,7 @@ class _PageCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(LL.rCard),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () {
-            // Opens /reader/:id in M8
-          },
+          onTap: () => context.push('/reader/${page.id}'),
           child: grid
               ? Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
