@@ -58,6 +58,12 @@ class AppStrings {
   static const readerRepeat = 'Repeat line';
   static const readerShowOriginal = 'Original';
   static const readerShowTranslated = 'Translated';
+  static const voiceMissingTitle = 'Offline voice not installed';
+  static const voiceMissingBodyPrefix =
+      'ListenLeaf only uses offline voices. Install the ';
+  static const voiceMissingBodySuffix =
+      ' voice pack in your device Text-to-Speech settings, then try again.';
+  static const openVoiceSettings = 'Open voice settings';
 
   // Settings
   static const settingsTitle = 'Settings';

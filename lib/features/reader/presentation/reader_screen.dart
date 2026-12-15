@@ -9,6 +9,8 @@ import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../domain/reader_state.dart';
 import 'reader_provider.dart';
+import 'tts_controller.dart';
+import 'voice_missing_dialog.dart';
 
 class ReaderScreen extends ConsumerStatefulWidget {
   const ReaderScreen({super.key, required this.pageId});
@@ -42,14 +44,48 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
   Widget build(BuildContext context) {
     final state = ref.watch(readerProvider(widget.pageId));
     final notifier = ref.read(readerProvider(widget.pageId).notifier);
+    final ttsState = ref.watch(ttsProvider);
+    final tts = ref.read(ttsProvider.notifier);
     final settings = ref.watch(settingsProvider).value ?? const AppSettings();
     final t = ListenLeafTheme.of(context);
     final theme = Theme.of(context);
+
+    TtsPlaybackRequest buildRequest() => TtsPlaybackRequest(
+          lines: state.lines,
+          languageForIndex: state.displayedLanguageFor,
+          speed: settings.ttsSpeed,
+          pitch: settings.ttsPitch,
+          gapSeconds: settings.gapSeconds,
+          autoAdvance: settings.autoAdvance,
+          onIndexChanged: notifier.selectLine,
+        );
 
     ref.listen<int>(
       readerProvider(widget.pageId).select((s) => s.currentIndex),
       (prev, next) {
         if (prev != next) _scrollToIndex(next);
+      },
+    );
+
+    ref.listen<bool>(
+      ttsProvider.select((s) => s.isPlaying),
+      (prev, next) {
+        if (prev != next) notifier.setPlaying(next);
+      },
+    );
+
+    ref.listen<String?>(
+      ttsProvider.select((s) => s.missingVoiceLang),
+      (prev, next) {
+        if (next != null && prev != next) {
+          showDialog<void>(
+            context: context,
+            builder: (_) => VoiceMissingDialog(
+              langCode: next,
+              onOpenSettings: tts.openVoiceSettings,
+            ),
+          ).then((_) => tts.clearMissingVoice());
+        }
       },
     );
 
@@ -111,7 +147,30 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                 ignoring: !state.chromeVisible,
                 child: _ReaderControlBar(
                   state: state,
-                  notifier: notifier,
+                  ttsState: ttsState,
+                  onPlayPause: () {
+                    if (ttsState.isPlaying) {
+                      tts.pause(withHaptic: true);
+                    } else {
+                      tts.playAt(
+                        state.currentIndex,
+                        buildRequest(),
+                        withHaptic: true,
+                      );
+                    }
+                  },
+                  onPrev: () => tts.playAt(
+                    state.currentIndex - 1,
+                    buildRequest(),
+                  ),
+                  onNext: () => tts.playAt(
+                    state.currentIndex + 1,
+                    buildRequest(),
+                  ),
+                  onRepeat: () => tts.playAt(
+                    state.currentIndex,
+                    buildRequest(),
+                  ),
                   t: t,
                   theme: theme,
                 ),
@@ -225,13 +284,21 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
 class _ReaderControlBar extends StatelessWidget {
   const _ReaderControlBar({
     required this.state,
-    required this.notifier,
+    required this.ttsState,
+    required this.onPlayPause,
+    required this.onPrev,
+    required this.onNext,
+    required this.onRepeat,
     required this.t,
     required this.theme,
   });
 
   final ReaderState state;
-  final ReaderNotifier notifier;
+  final TtsState ttsState;
+  final VoidCallback onPlayPause;
+  final VoidCallback onPrev;
+  final VoidCallback onNext;
+  final VoidCallback onRepeat;
   final ListenLeafTheme t;
   final ThemeData theme;
 
@@ -267,12 +334,10 @@ class _ReaderControlBar extends StatelessWidget {
                     IconButton(
                       tooltip: AppStrings.readerPrev,
                       icon: const Icon(Symbols.skip_previous),
-                      onPressed: state.currentIndex > 0
-                          ? () => notifier.selectLine(state.currentIndex - 1)
-                          : null,
+                      onPressed: state.currentIndex > 0 ? onPrev : null,
                     ),
                     IconButton.filled(
-                      tooltip: state.isPlaying
+                      tooltip: ttsState.isPlaying
                           ? AppStrings.readerPause
                           : AppStrings.readerPlay,
                       style: IconButton.styleFrom(
@@ -281,24 +346,22 @@ class _ReaderControlBar extends StatelessWidget {
                         minimumSize: const Size(52, 52),
                       ),
                       icon: Icon(
-                        state.isPlaying ? Symbols.pause : Symbols.play_arrow,
+                        ttsState.isPlaying ? Symbols.pause : Symbols.play_arrow,
                         fill: 1,
                       ),
-                      onPressed: () => notifier.setPlaying(!state.isPlaying),
+                      onPressed: onPlayPause,
                     ),
                     IconButton(
                       tooltip: AppStrings.readerNext,
                       icon: const Icon(Symbols.skip_next),
-                      onPressed: state.currentIndex < total - 1
-                          ? () => notifier.selectLine(state.currentIndex + 1)
-                          : null,
+                      onPressed: state.currentIndex < total - 1 ? onNext : null,
                     ),
                   ],
                 ),
                 IconButton(
                   tooltip: AppStrings.readerRepeat,
                   icon: const Icon(Symbols.replay),
-                  onPressed: () => notifier.selectLine(state.currentIndex),
+                  onPressed: onRepeat,
                 ),
               ],
             ),
