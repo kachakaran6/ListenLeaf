@@ -96,6 +96,14 @@ class AppStrings {
   static const useAnyway = 'Use anyway';
   static const readPage = 'Read Page';
   static const scanCancelled = 'No image selected';
+  static const scanRecognising = 'Reading text from page...';
+  static const scanOcrEmptyTitle = 'No text found';
+  static const scanOcrEmptyBody =
+      'Try retaking the photo in brighter light or cropping closer to the text.';
+  static const scanOcrErrorTitle = 'Could not read this page';
+  static const scanOcrErrorBody = 'Please try again or choose another photo.';
+  static const scanLanguageLabel = 'Page language';
+  static const scanExtractedTitle = 'Extracted lines';
 
   // Dev Theme Gallery
   static const themeGalleryTitle = 'Theme Gallery';

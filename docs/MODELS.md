@@ -10,6 +10,7 @@ Purpose: when a bug appears you know which model wrote it, and which model's hab
 | M2 | Settings repository, provider, SettingsScreen, live preview | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Fixed ListTile Material ancestor inside SettingsSectionCard |
 | M3 | Result/AppFailure, ScriptDetector, LineSplitter, 22 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Caught and fixed `compareTo().abs() > 12` bug in block sorting via unit tests |
 | M4 | Pick, crop, isolate ImagePrepService, quality banner, 4 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Verified UCropActivity + CAMERA manifest setup against image_cropper 12.2.1 README |
+| M5 | OcrEngine, MlKitOcrEngine, language chips, test_assets, 5 tests | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Added `text-recognition-devanagari:16.0.1` and `minSdk 21` per google_mlkit_text_recognition 1.0.3 README |
 
 ## Habit watch-list (add observations)
 - Plugins with fast-moving APIs (flutter_tts, google_mlkit_*, image_cropper): models often recall old method names. Always check the installed version's source.

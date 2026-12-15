@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/services/permission_service.dart';
 import '../../../core/utils/result.dart';
+import '../../../core/utils/script_detector.dart';
+import '../../settings/domain/app_settings.dart';
+import '../../settings/presentation/settings_provider.dart';
 import '../data/image_capture_service.dart';
 import '../data/image_prep_service.dart';
+import '../data/mlkit_ocr_engine.dart';
 import '../domain/image_prep_result.dart';
+import '../domain/ocr_engine.dart';
 
 enum ScanStep {
   idle,
@@ -14,6 +19,10 @@ enum ScanStep {
   preparing,
   qualityWarning,
   ready,
+  recognising,
+  ocrEmpty,
+  ocrError,
+  done,
   error,
 }
 
@@ -23,6 +32,8 @@ class ScanFlowState {
     this.fromCamera = true,
     this.enhancedPath,
     this.quality,
+    this.selectedLanguage = DefaultPageLanguage.auto,
+    this.ocrResult,
     this.permanentlyDenied = false,
     this.failure,
   });
@@ -31,6 +42,8 @@ class ScanFlowState {
   final bool fromCamera;
   final String? enhancedPath;
   final QualityReport? quality;
+  final DefaultPageLanguage selectedLanguage;
+  final OcrResult? ocrResult;
   final bool permanentlyDenied;
   final AppFailure? failure;
 
@@ -39,6 +52,8 @@ class ScanFlowState {
     bool? fromCamera,
     String? enhancedPath,
     QualityReport? quality,
+    DefaultPageLanguage? selectedLanguage,
+    OcrResult? ocrResult,
     bool? permanentlyDenied,
     AppFailure? failure,
   }) {
@@ -47,15 +62,21 @@ class ScanFlowState {
       fromCamera: fromCamera ?? this.fromCamera,
       enhancedPath: enhancedPath ?? this.enhancedPath,
       quality: quality ?? this.quality,
+      selectedLanguage: selectedLanguage ?? this.selectedLanguage,
+      ocrResult: ocrResult ?? this.ocrResult,
       permanentlyDenied: permanentlyDenied ?? this.permanentlyDenied,
       failure: failure ?? this.failure,
     );
   }
 }
 
-final permissionServiceProvider = Provider<PermissionService>((ref) => PermissionService());
-final imageCaptureServiceProvider = Provider<ImageCaptureService>((ref) => ImageCaptureService());
-final imagePrepServiceProvider = Provider<ImagePrepService>((ref) => ImagePrepService());
+final permissionServiceProvider =
+    Provider<PermissionService>((ref) => PermissionService());
+final imageCaptureServiceProvider =
+    Provider<ImageCaptureService>((ref) => ImageCaptureService());
+final imagePrepServiceProvider =
+    Provider<ImagePrepService>((ref) => ImagePrepService());
+final ocrEngineProvider = Provider<OcrEngine>((ref) => MlKitOcrEngine());
 
 class ScanFlowNotifier extends Notifier<ScanFlowState> {
   @override
@@ -67,7 +88,13 @@ class ScanFlowNotifier extends Notifier<ScanFlowState> {
     required Color toolbarColor,
     required Color toolbarWidgetColor,
   }) async {
-    state = ScanFlowState(step: ScanStep.picking, fromCamera: fromCamera);
+    final defaultLang =
+        ref.read(settingsProvider).value?.defaultLang ?? DefaultPageLanguage.auto;
+    state = ScanFlowState(
+      step: ScanStep.picking,
+      fromCamera: fromCamera,
+      selectedLanguage: defaultLang,
+    );
 
     if (fromCamera) {
       final perm = await ref.read(permissionServiceProvider).requestCamera();
@@ -76,6 +103,7 @@ class ScanFlowNotifier extends Notifier<ScanFlowState> {
         state = ScanFlowState(
           step: ScanStep.permissionDenied,
           fromCamera: fromCamera,
+          selectedLanguage: defaultLang,
           permanentlyDenied: denied.permanentlyDenied,
           failure: denied,
         );
@@ -110,22 +138,54 @@ class ScanFlowNotifier extends Notifier<ScanFlowState> {
         fromCamera: fromCamera,
         enhancedPath: prep.enhancedPath,
         quality: prep.quality,
+        selectedLanguage: defaultLang,
       );
       return true;
     } catch (e) {
       state = ScanFlowState(
         step: ScanStep.error,
         fromCamera: fromCamera,
+        selectedLanguage: defaultLang,
         failure: StorageFailure(e.toString()),
       );
       return true;
     }
   }
 
+  void setLanguage(DefaultPageLanguage lang) {
+    state = state.copyWith(selectedLanguage: lang);
+  }
+
   void useAnyway() {
     if (state.enhancedPath != null) {
       state = state.copyWith(step: ScanStep.ready);
     }
+  }
+
+  Future<void> runOcr() async {
+    final path = state.enhancedPath;
+    if (path == null) return;
+
+    state = state.copyWith(step: ScanStep.recognising);
+    final targetLang = switch (state.selectedLanguage) {
+      DefaultPageLanguage.hi => PageLanguage.hi,
+      DefaultPageLanguage.gu => PageLanguage.gu,
+      DefaultPageLanguage.en || DefaultPageLanguage.auto => PageLanguage.en,
+    };
+
+    final engine = ref.read(ocrEngineProvider);
+    final result = await engine.recognize(path, targetLang);
+    result.when(
+      ok: (ocr) {
+        state = state.copyWith(step: ScanStep.done, ocrResult: ocr);
+      },
+      err: (failure) {
+        state = state.copyWith(
+          step: failure is OcrEmpty ? ScanStep.ocrEmpty : ScanStep.ocrError,
+          failure: failure,
+        );
+      },
+    );
   }
 
   Future<void> openAppSettings() async {
