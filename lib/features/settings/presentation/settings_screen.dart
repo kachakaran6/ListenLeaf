@@ -6,6 +6,7 @@ import '../../../core/l10n/strings.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/state_views.dart';
+import '../../library/presentation/library_provider.dart';
 import '../domain/app_settings.dart';
 import 'settings_provider.dart';
 import 'widgets/settings_widgets.dart';
@@ -217,7 +218,7 @@ class _SettingsBody extends ConsumerWidget {
                 style: TextStyle(color: theme.colorScheme.error),
               ),
               subtitle: const Text(AppStrings.settingsClearDataSubtitle),
-              onTap: () => _confirmClear(context, notifier),
+              onTap: () => _confirmClear(context, ref, notifier),
             ),
           ],
         ),
@@ -238,7 +239,11 @@ class _SettingsBody extends ConsumerWidget {
     );
   }
 
-  Future<void> _confirmClear(BuildContext context, SettingsNotifier notifier) async {
+  Future<void> _confirmClear(
+    BuildContext context,
+    WidgetRef ref,
+    SettingsNotifier notifier,
+  ) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -257,6 +262,7 @@ class _SettingsBody extends ConsumerWidget {
       ),
     );
     if (confirmed == true) {
+      await ref.read(libraryProvider.notifier).clearAll();
       await notifier.resetAll();
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(

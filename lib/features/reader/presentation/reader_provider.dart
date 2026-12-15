@@ -242,6 +242,29 @@ class ReaderNotifier extends Notifier<ReaderState> {
     return saved;
   }
 
+  Future<void> saveEditedText(String newText) async {
+    _translationCache.clear();
+    if (state.savedPageId != null) {
+      await ref
+          .read(pageRepositoryProvider)
+          .updateText(state.savedPageId!, newText);
+      ref.invalidate(libraryProvider);
+    }
+    reloadFromText(title: state.title, newText: newText);
+  }
+
+  Future<void> renamePage(String newTitle) async {
+    if (newTitle.trim().isEmpty) return;
+    final trimmed = newTitle.trim();
+    if (state.savedPageId != null) {
+      await ref
+          .read(pageRepositoryProvider)
+          .renamePage(state.savedPageId!, trimmed);
+      ref.invalidate(libraryProvider);
+    }
+    state = state.copyWith(title: trimmed);
+  }
+
   void reloadFromText({required String title, required String newText}) {
     final split = LineSplitter.splitFromText(newText);
     state = state.copyWith(

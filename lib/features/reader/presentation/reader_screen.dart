@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../../core/l10n/strings.dart';
 import '../../../core/theme/design_tokens.dart';
 import '../../../core/theme/theme.dart';
@@ -11,6 +12,7 @@ import '../../settings/domain/app_settings.dart';
 import '../../settings/presentation/settings_provider.dart';
 import '../../translation/presentation/packs_prompt_dialog.dart';
 import '../domain/reader_state.dart';
+import 'edit_text_screen.dart';
 import 'reader_provider.dart';
 import 'tts_controller.dart';
 import 'voice_missing_dialog.dart';
@@ -130,6 +132,46 @@ class _ReaderScreenState extends ConsumerState<ReaderScreen> {
                       }
                     },
                   ),
+                if (state.lines.isNotEmpty) ...[
+                  IconButton(
+                    tooltip: AppStrings.readerEditText,
+                    icon: const Icon(Symbols.edit_note),
+                    onPressed: () async {
+                      final raw =
+                          state.lines.map((l) => l.originalText).join('\n');
+                      final updated = await Navigator.of(context).push<String>(
+                        MaterialPageRoute(
+                          builder: (_) => EditTextScreen(
+                            initialText: raw,
+                            title: state.title,
+                          ),
+                        ),
+                      );
+                      if (updated != null) {
+                        await notifier.saveEditedText(updated);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(AppStrings.readerSavedChanges),
+                            ),
+                          );
+                        }
+                      }
+                    },
+                  ),
+                  IconButton(
+                    tooltip: AppStrings.readerShare,
+                    icon: const Icon(Symbols.share),
+                    onPressed: () {
+                      final text =
+                          state.lines.map((l) => l.displayedText).join('\n');
+                      if (text.trim().isEmpty) return;
+                      SharePlus.instance.share(
+                        ShareParams(text: text, subject: state.title),
+                      );
+                    },
+                  ),
+                ],
               ],
             ),
           ),

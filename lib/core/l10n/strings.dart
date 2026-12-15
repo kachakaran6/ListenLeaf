@@ -58,6 +58,10 @@ class AppStrings {
   static const readerRepeat = 'Repeat line';
   static const readerShowOriginal = 'Original';
   static const readerShowTranslated = 'Translated';
+  static const readerEditText = 'Edit text';
+  static const readerEditHint = 'One line per sentence or verse';
+  static const readerShare = 'Share text';
+  static const readerSavedChanges = 'Changes saved';
   static const voiceMissingTitle = 'Offline voice not installed';
   static const voiceMissingBodyPrefix =
       'ListenLeaf only uses offline voices. Install the ';
