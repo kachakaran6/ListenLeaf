@@ -7,6 +7,7 @@ Purpose: when a bug appears you know which model wrote it, and which model's hab
 | Kit | Docs, brandkit, theme code | Claude Sonnet 5.5 (via claude.ai) | 2026-12-16 | - | Dart theme code was NOT compiled when written; verify at M1 |
 | M0 | Project scaffold, assets, deps, Android compileSdk 37 | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Clean scaffold; set compileSdk=37 for permission_handler_android and kotlin.incremental=false for Windows Gradle cache |
 | M1 | Theme, 3-tab shell, HomeScreen, state views, theme gallery | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Fixed 2.0x text-scale overflow in HomeScreen header using Wrap; removed unused local var in copied theme.dart |
+| M2 | Settings repository, provider, SettingsScreen, live preview | Gemini 4 Hydrogen (Medium) | 2026-12-16 | 5 | Fixed ListTile Material ancestor inside SettingsSectionCard |
 
 ## Habit watch-list (add observations)
 - Plugins with fast-moving APIs (flutter_tts, google_mlkit_*, image_cropper): models often recall old method names. Always check the installed version's source.

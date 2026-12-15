@@ -31,9 +31,49 @@ class AppStrings {
   static const libraryEmptySubtitle =
       'Scan or upload a book page from Home to save it here.';
 
-  // Settings placeholder
+  // Settings
   static const settingsTitle = 'Settings';
-  static const settingsComingSoon = 'Preferences will appear here.';
+  static const settingsAppearance = 'Appearance';
+  static const settingsThemeMode = 'Theme';
+  static const settingsThemeSystem = 'System';
+  static const settingsThemeLight = 'Light';
+  static const settingsThemeDark = 'Dark';
+  static const settingsAccentColor = 'Accent colour';
+  static const settingsTypography = 'Reading text';
+  static const settingsPreviewLabel = 'Live preview';
+  static const settingsPreviewSample =
+      'Calm, distraction-free reading aloud. नमस्ते। નમસ્તે.';
+  static const settingsFontSize = 'Font size';
+  static const settingsLineSpacing = 'Line spacing';
+  static const settingsDyslexiaFont = 'Dyslexia-friendly font';
+  static const settingsDyslexiaSubtitle = 'Use Atkinson Hyperlegible for reading';
+  static const settingsAudioSection = 'Language & audio';
+  static const settingsDefaultLang = 'Default page language';
+  static const settingsLangAuto = 'Auto';
+  static const settingsLangEn = 'English';
+  static const settingsLangHi = 'हिंदी';
+  static const settingsLangGu = 'ગુજરાતી';
+  static const settingsSpeechSpeed = 'Speech speed';
+  static const settingsSpeechPitch = 'Speech pitch';
+  static const settingsDictationGap = 'Pause between lines';
+  static const settingsAutoAdvance = 'Auto-advance to next line';
+  static const settingsFocusMode = 'Focus mode';
+  static const settingsFocusSubtitle = 'Dim surrounding lines while reading';
+  static const settingsOfflineData = 'Offline packs & data';
+  static const settingsManagePacks = 'Download language packs';
+  static const settingsManagePacksSubtitle = 'Manage offline translation models';
+  static const settingsClearData = 'Clear all data';
+  static const settingsClearDataSubtitle = 'Remove saved pages and reset preferences';
+  static const settingsClearConfirmTitle = 'Clear all data?';
+  static const settingsClearConfirmBody =
+      'This deletes your saved pages and resets all preferences. Downloaded translation packs are kept.';
+  static const settingsClearConfirmAction = 'Clear';
+  static const cancel = 'Cancel';
+  static const settingsClearedNotice = 'Preferences reset';
+
+  // Packs stub
+  static const packsTitle = 'Language packs';
+  static const packsComingSoon = 'Offline translation packs will be managed here.';
 
   // Dev Theme Gallery
   static const themeGalleryTitle = 'Theme Gallery';

@@ -6,8 +6,13 @@ import 'package:listenleaf/core/l10n/strings.dart';
 import 'package:listenleaf/core/theme/design_tokens.dart';
 import 'package:listenleaf/core/theme/theme.dart';
 import 'package:listenleaf/core/widgets/state_views.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('Home shell renders and switches tabs', (WidgetTester tester) async {
     await tester.pumpWidget(const ProviderScope(child: ListenLeafApp()));
     await tester.pumpAndSettle();
@@ -23,7 +28,7 @@ void main() {
 
     await tester.tap(find.text(AppStrings.navSettings));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.settingsComingSoon), findsOneWidget);
+    expect(find.text(AppStrings.settingsPreviewLabel), findsOneWidget);
   });
 
   testWidgets('All 5 accents build in light and dark without error', (tester) async {

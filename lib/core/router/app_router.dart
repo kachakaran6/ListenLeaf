@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/library/presentation/library_screen.dart';
 import '../../features/scan/presentation/home_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/translation/presentation/packs_screen.dart';
 import '../widgets/app_shell.dart';
 import '../widgets/theme_gallery_screen.dart';
 
@@ -40,6 +41,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: '/settings/packs',
+        builder: (context, state) => const PacksScreen(),
       ),
       if (kDebugMode)
         GoRoute(
