@@ -4,12 +4,12 @@
 ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner uses Windows. Agent: Antigravity (overnight). Planned project root: `D:\ListenLeaf` (any path is fine; keep it free of spaces).
 
 ## Current state  (update me)
-- Date/time of last update: 2026-12-16 01:00 IST
-- Last completed milestone: M0
-- Currently working on: M1
-- Build status: `flutter analyze` clean, `flutter test` green (1/1), `flutter build apk --debug` green
-- Tests: 1/1 passing
-- Branch / last commit: main (M0)
+- Date/time of last update: 2026-12-16 01:05 IST
+- Last completed milestone: M1
+- Currently working on: M2
+- Build status: `flutter analyze` clean, `flutter test` green (3/3), `flutter build apk --debug` green
+- Tests: 3/3 passing
+- Branch / last commit: main (M1)
 
 ## Environment facts (fill in as discovered)
 - Flutter version: 3.44.8 (stable)   Dart: 3.12.2   Android SDK/NDK: Android SDK 37.0.0   Java: bundled with Android toolchain
@@ -18,6 +18,7 @@ ListenLeaf - `com.samyukt.listenleaf` - offline Flutter reading-aloud app. Owner
 
 ## Done
 - M0: Scaffolded Flutter project (`com.samyukt.listenleaf`), copied brandkit assets & fonts, fetched tessdata, added approved dependencies, verified debug APK build.
+- M1: Copied brandkit theme & widgets, built 3-tab go_router shell, HomeScreen (3D ChunkyButtons, logo, tagline), shared Loading/Empty/Error views, and debug Theme Gallery.
 
 ## In progress
 (empty)
