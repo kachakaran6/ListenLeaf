@@ -62,4 +62,32 @@ void main() {
     expect(stretched.getPixel(5, 5).r, lessThan(20));
     expect(stretched.getPixel(30, 5).r, greaterThan(235));
   });
+
+  test('detectPageBounds finds bright page inside dark desk border', () {
+    final frame = img.Image(width: 200, height: 200);
+    for (int y = 0; y < 200; y++) {
+      for (int x = 0; x < 200; x++) {
+        final inPage = x >= 40 && x < 160 && y >= 30 && y < 170;
+        final v = inPage ? 235 : 25;
+        frame.setPixelRgb(x, y, v, v, v);
+      }
+    }
+
+    final bounds = ImagePrepService.detectPageBounds(frame);
+    expect(bounds, isNotNull);
+    expect(bounds!.x, lessThanOrEqualTo(42));
+    expect(bounds.y, lessThanOrEqualTo(32));
+    expect(bounds.width, inInclusiveRange(115, 135));
+    expect(bounds.height, inInclusiveRange(135, 155));
+  });
+
+  test('detectPageBounds returns null when page already fills frame', () {
+    final full = img.Image(width: 100, height: 100);
+    for (int y = 0; y < 100; y++) {
+      for (int x = 0; x < 100; x++) {
+        full.setPixelRgb(x, y, 240, 240, 240);
+      }
+    }
+    expect(ImagePrepService.detectPageBounds(full), isNull);
+  });
 }

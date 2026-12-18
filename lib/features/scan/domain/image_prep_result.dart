@@ -18,8 +18,10 @@ class ImagePrepResult {
   const ImagePrepResult({
     required this.enhancedPath,
     required this.quality,
+    this.pageDetected = false,
   });
 
   final String enhancedPath;
   final QualityReport quality;
+  final bool pageDetected;
 }

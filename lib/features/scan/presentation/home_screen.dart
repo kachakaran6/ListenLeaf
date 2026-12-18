@@ -13,17 +13,9 @@ import 'scan_flow_provider.dart';
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
-  Future<void> _startScan(BuildContext context, WidgetRef ref, bool fromCamera) async {
-    final theme = Theme.of(context);
-    final opened = await ref.read(scanFlowProvider.notifier).startScan(
-          fromCamera: fromCamera,
-          cropTitle: AppStrings.cropPageTitle,
-          toolbarColor: theme.colorScheme.surface,
-          toolbarWidgetColor: theme.colorScheme.onSurface,
-        );
-    if (opened && context.mounted) {
-      context.push('/scan/review');
-    }
+  void _startScan(BuildContext context, WidgetRef ref, bool fromCamera) {
+    ref.read(scanFlowProvider.notifier).startScan(fromCamera: fromCamera);
+    context.push('/scan/review');
   }
 
   @override

@@ -55,11 +55,19 @@ class ScriptDetector {
     return count;
   }
 
-  /// True when text has enough recognizable letters (>= 8) and low replacement chars.
+  /// True when text has enough recognizable letters (>= 8), low replacement chars,
+  /// and a reasonable letter-to-symbol ratio (rejects noisy misread Gujarati as Latin).
   static bool isReliableMlKitResult(String text) {
     final letters = letterCount(text);
     if (letters < 8) return false;
     final replacementChars = text.runes.where((r) => r == 0xFFFD).length;
-    return replacementChars * 3 < letters;
+    if (replacementChars * 3 >= letters) return false;
+
+    final nonWhitespace =
+        text.runes.where((r) => r != 0x20 && r != 0x0A && r != 0x0D && r != 0x09).length;
+    if (nonWhitespace > 0 && letters / nonWhitespace < 0.55) {
+      return false;
+    }
+    return true;
   }
 }

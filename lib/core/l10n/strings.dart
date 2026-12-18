@@ -129,10 +129,20 @@ class AppStrings {
   static const translating = 'Translating...';
 
   // Scan & review
-  static const scanReviewTitle = 'Review page';
+  static const scanReviewTitle = 'Scan & review';
   static const cropPageTitle = 'Crop & rotate';
+  static const scanStepPhoto = 'Photo';
+  static const scanStepDetect = 'Detect';
+  static const scanStepReview = 'Review';
+  static const scanStepRead = 'Read';
+  static const scanOpeningCamera = 'Opening camera...';
+  static const scanOpeningGallery = 'Loading photo...';
+  static const scanCropping = 'Applying crop...';
   static const scanPicking = 'Opening image...';
-  static const scanPreparing = 'Enhancing page...';
+  static const scanPreparing = 'Detecting page edges & enhancing clarity...';
+  static const scanPageDetected = 'Page edges auto-detected';
+  static const scanFullImageReady = 'Page ready for reading';
+  static const scanAdjustCrop = 'Adjust crop';
   static const scanPermissionTitle = 'Camera permission needed';
   static const scanPermissionBody =
       'ListenLeaf needs camera access to photograph book pages. Nothing is uploaded.';

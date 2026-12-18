@@ -59,9 +59,10 @@ void main() {
       expect(ScriptDetector.detect('12345 !@#'), PageLanguage.en);
     });
 
-    test('isReliableMlKitResult rejects short and replacement-heavy text', () {
+    test('isReliableMlKitResult rejects short, noisy, and replacement-heavy text', () {
       expect(ScriptDetector.isReliableMlKitResult('abc'), isFalse);
       expect(ScriptDetector.isReliableMlKitResult('\uFFFD\uFFFD\uFFFD\uFFFD ab'), isFalse);
+      expect(ScriptDetector.isReliableMlKitResult('a1#2@3\$4%5^6&7*8b'), isFalse);
       expect(ScriptDetector.isReliableMlKitResult('Hello world'), isTrue);
       expect(ScriptDetector.isReliableMlKitResult('नमस्ते दुनिया'), isTrue);
     });
